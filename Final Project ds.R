@@ -65,8 +65,6 @@ print(before)
 print(after)
 
 cat("Rows Removed:", before - after)
-<<<<<<< HEAD
-=======
 
 
 # Data visualization
@@ -78,10 +76,7 @@ cat("Rows Removed:", before - after)
 
 
 # Youssef Hesham's part
-par( x = clean_df$Living_Area , y = clean_df$Price ,
-      main = "Living Area vs. Price" , xlab = "Living Area",
-      ylab = "Price" , col="red"
-      )
+
 
 
 
@@ -131,15 +126,11 @@ barplot(height = summary_df$mean_price,
 
 
 
-
-
-
-
-
-
 # Algorithm 1 (K-Means)
+# Yahya's Part
 
-
+Kmean_clustering <- kmeans(clean_df , centers = 100)
+Kmean_clustering
 
 #Algorithm 2 ()
 
@@ -147,45 +138,6 @@ barplot(height = summary_df$mean_price,
 
 
 #Algorithm 3 ()
-
-#Algorithm 2 ()
-
-
-
-
-
-# Our Final project Data Science
-# Data analysis for house sales data
-
-
-#Data frame and data settings
-df <- read.csv("House_Price.csv")
-head(df)
-summary(df)
-
-
-
-#Data Cleaning
-head(df)
-
->>>>>>> e9084d5c1ebbf6e77a65a9deb1b7af295a0d97b0
-
-
-# Data visualization
-
-
-
-# Algorithm 1 (K-Means)
-
-sss
-
-#Algorithm 2 (Apriori)
-
-
-
-#Algorithm 3 (Decision Tree)
-
-
 
 
 #GUI
