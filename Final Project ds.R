@@ -142,12 +142,36 @@ barplot(height = summary_df$mean_price,
 # Algorithm 1 (K-Means)
 # Yahya's Part
 
-Kmean_clustering <- kmeans(clean_df , centers = 100)
+scaled_name = c("Price", "Living_Area", "Land_Area", "Bedrooms", "Bathrooms", "Year_Built")
+cluster_df = clean_df[,scaled_name]
+scaled_df = scale(cluster_df)
+
+elbow_method = c()
+for(k in 1:10){
+  km = kmeans(scaled_df, centers = k)
+  elbow_method[k] = km$tot.withinss
+}
+plot(1:10, elbow_method, type = "b",
+     xlab = "Number of clusters (k)",
+     ylab = "Total within-cluster",
+     main = "Elbow Method"
+)
+
+Kmean_clustering = kmeans(scaled_df , centers = 3 , nstart=25)
 Kmean_clustering
+Kmean_clustering$centers
+Kmean_clustering$size
+
+plot(cluster_df$Living_Area, cluster_df$Price,
+     col = c("blue" , "red" , "green")[Kmean_clustering$cluster],
+     pch = 19,
+     xlab = "Living Area",
+     ylab = "Price",
+     main = "K-Means Clusters: Price vs Living Area"
+)
 
 #Algorithm 2 (Apriori) Herr Youssef Nashed
 cleaned_df_for_alg <- read.csv("Cleaned_House_Price.csv")
-
 
 library(arules)
 
