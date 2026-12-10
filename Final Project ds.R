@@ -131,8 +131,54 @@ barplot(height = summary_df$mean_price,
 
 
 
-#Algorithm 2 ()
+#Algorithm 2 (Apriori) Herr Youssef Nashed
+cleaned_df_for_alg <- read.csv("Cleaned_House_Price.csv")
 
+
+library(arules)
+
+data_for_rules <- cleaned_df_for_alg
+
+data_for_rules$Price <- cut(data_for_rules$Price, breaks=3, labels=c("Low", "Medium", "High"), include.lowest=TRUE)
+
+data_for_rules$Living_Area <- cut(data_for_rules$Living_Area, breaks=3, labels=c("Small", "Medium", "Large"), include.lowest=TRUE)
+
+data_for_rules$Land_Area <- cut(data_for_rules$Land_Area, breaks=3, labels=c("Small", "Medium", "Large"), include.lowest=TRUE)
+
+data_for_rules$Year_Built <- cut(data_for_rules$Year_Built, breaks=3, labels=c("Old", "Middle", "New"), include.lowest=TRUE)
+
+data_for_rules$Bedrooms <- as.factor(data_for_rules$Bedrooms)
+data_for_rules$Bathrooms <- as.factor(data_for_rules$Bathrooms)
+data_for_rules$Floors <- as.factor(data_for_rules$Floors)
+data_for_rules$Condition <- as.factor(data_for_rules$Condition)
+
+data_for_rules <- na.omit(data_for_rules)
+
+house_transactions <- as(data_for_rules, "transactions")
+
+print(house_transactions)
+
+class(house_transactions)
+
+inspect(house_transactions[1:5])
+
+house_itemsets <- apriori(house_transactions, parameter=list(supp=0.05, minlen=2, target="frequent itemsets"))
+
+inspect(head(sort(house_itemsets, by="support", decreasing=TRUE), n=10))
+
+house_rules <- apriori(house_transactions, parameter=list(supp=0.05, conf=0.60, minlen=2), appearance=list(rhs=c("Price=Low", "Price=Medium", "Price=High"), default="lhs"))
+
+print(house_rules)
+
+inspect(head(sort(house_rules, by="confidence", decreasing=TRUE), n=10))
+
+positive_rules <- subset(house_rules, subset=lift > 1)
+
+inspect(head(sort(positive_rules, by="lift", decreasing=TRUE), n=10))
+
+itemFrequencyPlot(house_transactions, topN=10, type="relative")
+
+itemFrequencyPlot(house_transactions, topN=10, type="absolute")
 
 
 
