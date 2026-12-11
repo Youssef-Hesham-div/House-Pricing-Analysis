@@ -219,7 +219,39 @@ itemFrequencyPlot(house_transactions, topN=10, type="relative")
 itemFrequencyPlot(house_transactions, topN=10, type="absolute")
 
 
-#Algorithm 3 ()
+#Algorithm 3 (Decision Tree) Yamen Mohamed
+library(rpart)
+library(rpart.plot)
+
+cutoffs<-quantile(clean_df$Price, probs= c(1/3,2/3) )
+
+clean_df$Price_class<- cut(clean_df$Price, breaks =c(-Inf,cutoffs,Inf),
+                           labels =c("Low","Medium","High"),
+                           include.lowest = TRUE)
+
+tree_data<-clean_df[,-c(1)]
+set.seed(123)
+training<-sample(1:nrow(tree_data)
+                 ,0.8*nrow(tree_data))
+
+train_data<-tree_data[training,]
+test_data<-tree_data[-training,]
+
+
+tree<-rpart(Price_class~. ,data=train_data, minsplit=2)
+rpart.plot(tree)
+prediction<-data.frame(Bedrooms=2, Bathrooms=3, Living_Area=1920
+                       ,Land_Area=5230, Floors=2, Condition=2, Year_Built=2008)
+
+predict(tree,newdata=prediction)
+test_pred<-predict(tree, newdata=test_data ,type="class")
+
+confusion_matrix<-table(Actual=test_data$Price_class, Predicted=test_pred)
+confusion_matrix
+
+accuracy<-(305+126+347)/(305+180+60+70+126+48+51+159+347)*100
+paste0(accuracy,"%")
+
 
 
 <<<<<<< HEAD
