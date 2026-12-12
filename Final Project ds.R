@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 
 # Our Final project Data Science
 # Data analysis for house sales data
@@ -73,23 +73,31 @@ write.csv(clean_df, file = "Cleaned_House_Price.csv", row.names = FALSE)
 # Data visualization
 
 #Youssef Hossam's part
+hist(
+  clean_df$Price,
+  col ="blue",
+  main="Price frequency",
+  xlab = "Prices",
+  ylab="frequency"
+)
 
-
-
-
+boxplot(
+  as.numeric(Price) ~ interaction(Bedrooms, Condition),
+  data = clean_df,
+  main = "House Prices by Bedrooms and Condition",
+  xlab = "Bedrooms.Condition",
+  ylab = "Price",
+  col = "blue",
+  las = 2
+)
 
 # Youssef Hesham's part
-<<<<<<< HEAD
 
-
-
-
-=======
 plot( x = clean_df$Living_Area , y = clean_df$Price ,
      main = "Living Area vs. Price" , xlab = "Living Area",
      ylab = "Price" , col="red"
 )
->>>>>>> 50ce1db1c50d70ae4d178054ba2e823564aca7f9
+
 
 par(mfrow=c(3,2))
 plot( x = clean_df$Bedrooms , y = clean_df$Price ,
@@ -135,10 +143,6 @@ barplot(height = summary_df$mean_price,
         )
 
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 50ce1db1c50d70ae4d178054ba2e823564aca7f9
 # Algorithm 1 (K-Means)
 # Yahya's Part
 
@@ -254,10 +258,10 @@ paste0(accuracy,"%")
 
 
 
-<<<<<<< HEAD
+
 #GUI
-=======
 
 
 
->>>>>>> 50ce1db1c50d70ae4d178054ba2e823564aca7f9
+
+
