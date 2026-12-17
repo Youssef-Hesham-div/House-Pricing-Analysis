@@ -27,6 +27,7 @@ sum(duplicated(clean_df))
 
 sum(is.na(df))
 
+#na.omit(clean_df)
 sum(is.na(clean_df))
 
 
@@ -260,8 +261,14 @@ paste0(accuracy,"%")
 
 
 #GUI
-
-
+library(shiny)
+library(shinydashboard)
+ui <- dashboardPage(
+  dashboardHeader(title="House Pricing Dashboard"),
+  dashboardSidebar(),
+  dashboardBody(),
+  title = "Dashboard"
+)
 
 
 
