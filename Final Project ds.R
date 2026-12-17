@@ -262,13 +262,82 @@ paste0(accuracy,"%")
 
 #GUI
 library(shiny)
-library(shinydashboard)
-ui <- dashboardPage(
-  dashboardHeader(title="House Pricing Dashboard"),
-  dashboardSidebar(),
-  dashboardBody(),
-  title = "Dashboard"
+
+ui <- fluidPage(
+  titlePanel("House Price App"),
+  
+  sidebarLayout(
+    sidebarPanel(
+      selectInput("plot_choice", "Choose Plot:",
+                  choices = c("Price Histogram",
+                              "Bedrooms vs Price",
+                              "Living Area vs Price",
+                              "Elbow Method",
+                              "K-Means Clusters",
+                              "Decision Tree")),
+      
+      hr(),
+      h4("Predict House Price Class"),
+      numericInput("bed", "Bedrooms", value = 2),
+      numericInput("bath", "Bathrooms", value = 3),
+      numericInput("living", "Living Area", value = 1920),
+      numericInput("land", "Land Area", value = 5230),
+      numericInput("floors", "Floors", value = 2),
+      numericInput("cond", "Condition", value = 2),
+      numericInput("year", "Year Built", value = 2008),
+      actionButton("pred_btn", "Predict")
+    ),
+    
+    mainPanel(
+      plotOutput("my_plot"),
+      br(),
+      textOutput("pred_out"),
+      br(),
+      verbatimTextOutput("summary_out")
+    )
+  )
 )
+
+server <- function(input, output) {
+  
+  output$my_plot <- renderPlot({
+    if (input$plot_choice == "Price Histogram") {
+      hist(clean_df$Price, col = "blue", main = "Price frequency", xlab = "Prices")
+    } else if (input$plot_choice == "Bedrooms vs Price") {
+      plot(clean_df$Bedrooms, clean_df$Price, main = "Bedrooms vs. Price", xlab = "Bedrooms", ylab = "Price", col = "blue")
+    } else if (input$plot_choice == "Living Area vs Price") {
+      plot(clean_df$Living_Area, clean_df$Price, main = "Living Area vs. Price", xlab = "Living Area", ylab = "Price", col = "red")
+    } else if (input$plot_choice == "Elbow Method") {
+      plot(1:10, elbow_method, type = "b", xlab = "Number of clusters (k)", ylab = "Total within-cluster", main = "Elbow Method")
+    } else if (input$plot_choice == "K-Means Clusters") {
+      plot(cluster_df$Living_Area, cluster_df$Price, col = c("blue", "red", "green")[Kmean_clustering$cluster], pch = 19, xlab = "Living Area", ylab = "Price", main = "K-Means Clusters: Price vs Living Area")
+    } else if (input$plot_choice == "Decision Tree") {
+      rpart.plot(tree)
+    }
+  })
+  
+  output$summary_out <- renderPrint({
+    summary(clean_df)
+  })
+  
+  observeEvent(input$pred_btn, {
+    new_data <- data.frame(
+      Bedrooms = input$bed,
+      Bathrooms = input$bath,
+      Living_Area = input$living,
+      Land_Area = input$land,
+      Floors = input$floors,
+      Condition = input$cond,
+      Year_Built = input$year
+    )
+    res <- predict(tree, newdata = new_data)
+    output$pred_out <- renderText({
+      paste("Prediction:", colnames(res)[which.max(res)])
+    })
+  })
+}
+
+shinyApp(ui = ui, server = server)
 
 
 
