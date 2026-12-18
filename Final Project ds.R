@@ -15,19 +15,20 @@ summary(df)
 #Data Cleaning
 
 # Youssef Afify's part
+library(dplyr)
 duplicated(df)
 
 sum(duplicated(df))
 
 which(duplicated(df))
 
-clean_df <- df[!duplicated(df),]
+clean_df <- distinct(df)
 
 sum(duplicated(clean_df))
 
 sum(is.na(df))
 
-#na.omit(clean_df)
+#clean_df <- na.omit(clean_df)
 sum(is.na(clean_df))
 
 
@@ -270,7 +271,6 @@ ui <- fluidPage(
     sidebarPanel(
       selectInput("plot_choice", "Choose Plot:",
                   choices = c("Price Histogram",
-                              "Bedrooms vs Price",
                               "Living Area vs Price",
                               "Elbow Method",
                               "K-Means Clusters",
@@ -303,8 +303,6 @@ server <- function(input, output) {
   output$my_plot <- renderPlot({
     if (input$plot_choice == "Price Histogram") {
       hist(clean_df$Price, col = "blue", main = "Price frequency", xlab = "Prices")
-    } else if (input$plot_choice == "Bedrooms vs Price") {
-      plot(clean_df$Bedrooms, clean_df$Price, main = "Bedrooms vs. Price", xlab = "Bedrooms", ylab = "Price", col = "blue")
     } else if (input$plot_choice == "Living Area vs Price") {
       plot(clean_df$Living_Area, clean_df$Price, main = "Living Area vs. Price", xlab = "Living Area", ylab = "Price", col = "red")
     } else if (input$plot_choice == "Elbow Method") {
